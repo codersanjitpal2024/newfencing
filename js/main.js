@@ -481,35 +481,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Cascading Parent Category -> Child Service Dropdowns
   const SERVICE_CATALOG = {
-    painting: [
-      { value: 'building-painting', label: 'All Building Painting Services' },
-      { value: 'exterior-building-painting', label: 'Exterior Building Painting' },
-      { value: 'interior-painting-decorating', label: 'Interior Painting & Decorating' },
-      { value: 'commercial-facade-coatings', label: 'Commercial & Strata Painting' },
-      { value: 'woodwork-trim-varnishing', label: 'Woodwork, Trim & Varnishing' },
-      { value: 'texture-feature-wall-finishes', label: 'Plaster, Render & Feature Finishes' },
-      { value: 'surface-prep-waterproofing', label: 'Surface Prep & Waterproofing' }
+    building_repair_painting: [
+      { value: 'building-repairing-painting', label: 'All Building Repairing & Painting' },
+      { value: 'structural-masonry-crack-repair', label: 'Structural Plaster & Masonry Crack Repair' },
+      { value: 'exterior-building-painting', label: 'Exterior Building Painting & Facades' },
+      { value: 'surface-prep-waterproofing', label: 'Damp Proofing & Roof Waterproofing' },
+      { value: 'commercial-facade-coatings', label: 'Commercial & Industrial Repainting' }
     ],
-    renovation: [
-      { value: 'renovating-home-improvement', label: 'All Renovating & Home Improvement' },
-      { value: 'full-home-renovations', label: 'Full Home & Building Renovations' },
-      { value: 'kitchen-bathroom-remodeling', label: 'Kitchen & Bathroom Remodeling' },
-      { value: 'carpentry-flooring-tiling', label: 'Carpentry, Flooring & Tiling' },
-      { value: 'drywall-plastering-ceilings', label: 'Drywall, Plastering & Ceilings' },
-      { value: 'extensions-loft-conversions', label: 'Extensions & Structural Upgrades' },
-      { value: 'windows-doors-decking', label: 'Doors, Windows & Timber Decking' },
-      { value: 'general-home-repairs', label: 'General Home Improvement & Repairs' }
+    factory_shade: [
+      { value: 'factory-shade', label: 'All Factory Shade & Shed Solutions' },
+      { value: 'industrial-steel-truss-sheds', label: 'Industrial Steel Truss & Factory Sheds' },
+      { value: 'warehouse-roofing-cladding', label: 'Insulated Metal Roofing & Wall Cladding' },
+      { value: 'loading-bay-carport-canopies', label: 'Loading Bay, Veranda & Patio Canopies' },
+      { value: 'carports-awnings-canopies', label: 'Driveway Carports & Outdoor Shade Covers' }
     ],
-    fencing_shade: [
-      { value: 'fencing-outdoor-shade', label: 'All Fencing & Outdoor Shade' },
-      { value: 'timber-composite-fencing', label: 'Timber & Composite Fencing' },
-      { value: 'metal-security-fencing', label: 'Metal, Aluminum & Security Fencing' },
-      { value: 'patio-pergolas-shade-sails', label: 'Pergolas, Gazebos & Shade Sails' },
-      { value: 'carports-awnings-canopies', label: 'Carports, Awnings & Patio Covers' }
+    land_boundaries: [
+      { value: 'land-boundaries', label: 'All Land Boundaries & Fencing' },
+      { value: 'perimeter-boundary-walls', label: 'Brick, Block & Precast Boundary Walls' },
+      { value: 'timber-composite-fencing', label: 'Timber & Composite Privacy Fencing' },
+      { value: 'metal-security-fencing', label: 'Metal Security Fencing & Gates' },
+      { value: 'plot-demarcation-retaining-walls', label: 'Plot Demarcation & Retaining Walls' }
+    ],
+    colours: [
+      { value: 'commercial-residential-colours', label: 'All Commercial & Residential Colours' },
+      { value: 'interior-painting-decorating', label: 'Residential Interior Colour Schemes' },
+      { value: 'commercial-office-retail-colours', label: 'Commercial Office & Retail Brand Colours' },
+      { value: 'texture-feature-wall-finishes', label: 'Texture, Limewash & Feature Wall Colours' },
+      { value: 'woodwork-trim-varnishing', label: 'Doors, Woodwork & Trim Colour Enamels' }
+    ],
+    flooring_tiles: [
+      { value: 'flooring-tiles', label: 'All Commercial & Residential Flooring Tiles' },
+      { value: 'residential-porcelain-marble-tiles', label: 'Residential Floor & Bathroom Tiles' },
+      { value: 'commercial-heavy-duty-tiles', label: 'Commercial Showroom & Office Tiling' },
+      { value: 'carpentry-flooring-tiling', label: 'Hardwood, LVT & Parking/Outdoor Tiles' },
+      { value: 'kitchen-bathroom-remodeling', label: 'Kitchen, Wet-Area & Wall Tiling' }
     ],
     other: [
-      { value: 'general-enquiry', label: 'General Project Enquiry' },
-      { value: 'custom-site-survey', label: 'Free On-Site Survey & Quote' }
+      { value: 'general-enquiry', label: 'General Multi-Service Enquiry' },
+      { value: 'custom-site-survey', label: 'Free On-Site Measurement & Quote' }
     ]
   };
 

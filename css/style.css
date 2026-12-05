@@ -9431,3 +9431,29 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   gap: 14px;
 }
+
+/* Balanced 5-Card Core Services Showcase Grid */
+.core-5-services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 44px;
+}
+
+.core-5-services-grid .service-card-item {
+  flex: 1 1 340px;
+  max-width: 390px;
+}
+
+.contact-services-grid.is-five-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.contact-services-grid.is-five-grid .contact-service-card {
+  flex: 1 1 330px;
+  max-width: 395px;
+}

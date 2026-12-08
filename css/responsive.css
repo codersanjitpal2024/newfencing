@@ -36,13 +36,16 @@
   display: inline-flex;
   align-items: center;
   background: #ffffff;
-  padding: 6px 10px;
-  border-radius: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .mobile-logo img {
-  height: 56px;
+  height: 44px;
   width: auto;
+  max-width: 185px;
+  object-fit: contain;
   display: block;
 }
 
@@ -445,7 +448,8 @@
     height: 80px;
   }
   .logo-area img {
-    height: 64px;
+    height: 48px;
+    max-width: 180px;
   }
   .logo-text {
     font-size: 1.7rem;
@@ -1198,5 +1202,27 @@
   }
   .blog-reader-scroll {
     padding: 22px 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .services-slider-track {
+    gap: 22px;
+  }
+  .services-slider-track .service-card-item {
+    flex: 0 0 calc((100% - 22px) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .services-slider-viewport {
+    padding: 14px 4px 28px;
+    margin: -14px -4px -8px;
+  }
+  .services-slider-track {
+    gap: 16px;
+  }
+  .services-slider-track .service-card-item {
+    flex: 0 0 100%;
   }
 }

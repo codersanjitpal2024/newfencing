@@ -606,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Project details:',
         formData.get('message')
       ].join('\n');
-      const mailto = `mailto:hello@apexcraftbuilding.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:cunstrukt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const status = document.getElementById('contactFormStatus');
 
       if (status) {
@@ -891,5 +891,268 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => openBlogArticle(hashId), 200);
       }
     }
+  }
+
+  // 16. Smooth 3-Card Services Slider with Scroll-Linked Glide & Controls
+  const servicesSection = document.getElementById('services');
+  const servicesTrack = document.getElementById('servicesTrack');
+  if (servicesSection && servicesTrack) {
+    const cards = Array.from(servicesTrack.querySelectorAll('.service-card-item'));
+    const prevBtn = document.getElementById('servicesPrev');
+    const nextBtn = document.getElementById('servicesNext');
+    const dotsWrap = document.getElementById('servicesDots');
+
+    let currentIndex = 0;
+    let currentX = 0;
+    let targetX = 0;
+    let manualOverride = false;
+    let isHovered = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragBaseX = 0;
+    let didDrag = false;
+    let scrollSnapTimer = null;
+    let autoPlayTimer = null;
+    let isInViewport = false;
+    let rafId = null;
+
+    function getPerView() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 992) return 2;
+      return 3;
+    }
+
+    function getStepWidth() {
+      if (!cards.length) return 0;
+      const gap = parseFloat(window.getComputedStyle(servicesTrack).gap) || 28;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+
+    function getMaxIndex() {
+      return Math.max(0, cards.length - getPerView());
+    }
+
+    function getMaxTranslate() {
+      return getMaxIndex() * getStepWidth();
+    }
+
+    function renderDots() {
+      if (!dotsWrap) return;
+      const totalPositions = getMaxIndex() + 1;
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < totalPositions; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'services-dot' + (i === currentIndex ? ' is-active' : '');
+        dot.setAttribute('aria-label', `Show service group ${i + 1}`);
+        dot.setAttribute('aria-pressed', i === currentIndex ? 'true' : 'false');
+        dot.addEventListener('click', () => {
+          manualOverride = true;
+          goToServiceIndex(i);
+          restartAutoPlay();
+        });
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateActiveDot() {
+      if (!dotsWrap) return;
+      const dots = dotsWrap.querySelectorAll('.services-dot');
+      dots.forEach((dot, i) => {
+        const active = i === currentIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function ensureRaf() {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      const diff = targetX - currentX;
+      if (isDragging) {
+        currentX = targetX;
+      } else if (Math.abs(diff) < 0.35) {
+        currentX = targetX;
+      } else {
+        currentX += diff * 0.14;
+      }
+      servicesTrack.style.transform = `translate3d(-${currentX.toFixed(2)}px, 0, 0)`;
+
+      if (Math.abs(targetX - currentX) >= 0.35 || isDragging) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function goToServiceIndex(idx) {
+      const maxIdx = getMaxIndex();
+      if (idx > maxIdx) {
+        currentIndex = 0;
+      } else if (idx < 0) {
+        currentIndex = maxIdx;
+      } else {
+        currentIndex = idx;
+      }
+      targetX = currentIndex * getStepWidth();
+      updateActiveDot();
+      ensureRaf();
+    }
+
+    function syncScrollGlide() {
+      const rect = servicesSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const outOfView = rect.bottom < -60 || rect.top > vh + 60;
+      if (outOfView) {
+        manualOverride = false;
+        return;
+      }
+      if (manualOverride || isDragging || isHovered) return;
+
+      const startY = vh * 0.78;
+      const span = Math.max(260, rect.height * 0.72);
+      const rawProgress = (startY - rect.top) / span;
+      const progress = Math.max(0, Math.min(1, rawProgress));
+      const maxTx = getMaxTranslate();
+
+      targetX = progress * maxTx;
+      const step = getStepWidth();
+      if (step > 0) {
+        currentIndex = Math.max(0, Math.min(getMaxIndex(), Math.round(targetX / step)));
+        updateActiveDot();
+      }
+      ensureRaf();
+
+      if (scrollSnapTimer) clearTimeout(scrollSnapTimer);
+      scrollSnapTimer = setTimeout(() => {
+        if (!manualOverride && !isDragging && step > 0) {
+          goToServiceIndex(Math.round(targetX / step));
+        }
+      }, 220);
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoPlayTimer = setInterval(() => {
+        if (isInViewport && !isHovered && !isDragging) {
+          goToServiceIndex(currentIndex + 1);
+        }
+      }, 4200);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function restartAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        manualOverride = true;
+        goToServiceIndex(currentIndex - 1);
+        restartAutoPlay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        manualOverride = true;
+        goToServiceIndex(currentIndex + 1);
+        restartAutoPlay();
+      });
+    }
+
+    servicesSection.addEventListener('mouseenter', () => { isHovered = true; });
+    servicesSection.addEventListener('mouseleave', () => { isHovered = false; });
+
+    // Touch / pointer swipe support
+    servicesTrack.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragBaseX = currentX;
+      stopAutoPlay();
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const delta = dragStartX - e.clientX;
+      if (Math.abs(delta) > 8) didDrag = true;
+      targetX = Math.max(0, Math.min(getMaxTranslate(), dragBaseX + delta));
+      ensureRaf();
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (didDrag) {
+        manualOverride = true;
+        const delta = dragStartX - e.clientX;
+        const step = getStepWidth();
+        if (Math.abs(delta) > 45) {
+          goToServiceIndex(delta > 0 ? currentIndex + 1 : currentIndex - 1);
+        } else if (step > 0) {
+          goToServiceIndex(Math.round(targetX / step));
+        }
+      }
+      startAutoPlay();
+    });
+
+    servicesTrack.addEventListener('click', (e) => {
+      if (didDrag) {
+        e.preventDefault();
+        didDrag = false;
+      }
+    }, true);
+
+    // Trackpad horizontal scroll support
+    servicesTrack.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12) {
+        e.preventDefault();
+        manualOverride = true;
+        targetX = Math.max(0, Math.min(getMaxTranslate(), targetX + e.deltaX));
+        const step = getStepWidth();
+        if (step > 0) {
+          currentIndex = Math.max(0, Math.min(getMaxIndex(), Math.round(targetX / step)));
+          updateActiveDot();
+        }
+        ensureRaf();
+        restartAutoPlay();
+      }
+    }, { passive: false });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isInViewport = entry.isIntersecting;
+        });
+      }, { threshold: 0.15 });
+      obs.observe(servicesSection);
+    } else {
+      isInViewport = true;
+    }
+
+    window.addEventListener('scroll', syncScrollGlide, { passive: true });
+    window.addEventListener('resize', () => {
+      const maxIdx = getMaxIndex();
+      if (currentIndex > maxIdx) currentIndex = maxIdx;
+      renderDots();
+      targetX = currentIndex * getStepWidth();
+      currentX = targetX;
+      servicesTrack.style.transform = `translate3d(-${currentX.toFixed(2)}px, 0, 0)`;
+    });
+
+    renderDots();
+    startAutoPlay();
   }
 });

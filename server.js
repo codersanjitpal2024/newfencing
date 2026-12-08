@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`===============================================`);
-  console.log(`  ApexCraft Home & Building Website Running!`);
+  console.log(`  Cunstrukt — Building Excellence Website Running!`);
   console.log(`  Open in browser: http://localhost:${PORT}`);
   console.log(`===============================================`);
 });

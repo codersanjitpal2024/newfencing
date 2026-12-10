@@ -342,6 +342,8 @@
     gap: 55px;
   }
   .about-collage-container {
+    position: static;
+    top: auto;
     max-width: 580px;
     margin: 0 auto;
   }
@@ -569,11 +571,11 @@
   }
   .about-collage-left-frame .tile-tl,
   .about-collage-left-frame .tile-bl {
-    height: 175px;
+    height: 220px;
   }
   .about-exp-card,
   .about-collage-right-col .tile-br {
-    height: 182px;
+    height: 230px;
   }
   .about-exp-number {
     font-size: 2.85rem;
